@@ -1,0 +1,21 @@
+# Configuration of the lean-proof-guard checks (.github/workflows/lean-proof-guard.yml);
+# every key and default: https://github.com/carlok/lean-proof-guard/blob/main/examples/lean-proof-guard.toml
+
+[env_audit]
+# The five library modules (lakefile.toml, lean_lib Magma1518). Every declaration in them is audited.
+roots = ["OneGenerated1518", "FamilyF5", "FamilyF13", "L2Cert", "H2Cert"]
+# The bv_decide census under lean/census/ depends on native evaluation by design and is in no
+# library, so the roots never import it; the exclusion keeps it out should that change.
+exclude_module_prefixes = ["Census1518_2", "Census1518_3", "Census1518_4", "Census1518_5",
+                           "Census1518_6", "Census1518_7", "Census1518_8", "CensusBridge"]
+# The headline theorems' `#print axioms`, as scripts/check_axioms.py runs them.
+headline_audit_file = "scripts/Audit.lean"
+
+[comparator]
+# comparator.json and Challenge.lean as registered on Palomar; nanoda and con-ron as Palomar runs them.
+external_kernels = ["nanoda", "con-ron"]
+
+[kernel_check]
+# Challenge (a default target) holds the pinned statements with `sorry`; check the library and
+# the solution instead. lakefile.toml is rewritten in the CI checkout only.
+default_targets = ["Magma1518", "Solution"]

@@ -1,0 +1,25 @@
+# Environment audit, pinned statements (lake comparator) and clean kernel replay (lake check),
+# run by the reusable workflow of carlok/lean-proof-guard and configured by lean-proof-guard.toml.
+# The same full commit of lean-proof-guard goes in `uses:` and in `guard_ref`.
+name: lean-proof-guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    uses: carlok/lean-proof-guard/.github/workflows/guard.yml@d88c1b212659ae858afdbc00e6387b506e634d17
+    with:
+      guard_ref: d88c1b212659ae858afdbc00e6387b506e634d17
