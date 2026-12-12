@@ -19,3 +19,8 @@ external_kernels = ["nanoda", "con-ron"]
 # Challenge (a default target) holds the pinned statements with `sorry`; check the library and
 # the solution instead. lakefile.toml is rewritten in the CI checkout only.
 default_targets = ["Magma1518", "Solution"]
+# Lean's default kernel only. With --paranoid, nanoda's replay of the whole library used 16 GB of memory
+# and 16 GB of swap and was stopped after 54 minutes on a hosted runner (Actions run 48967545541,
+# 2026-12-12); leanchecker-paranoid and lean4lean accepted. The comparator job keeps nanoda and con-ron
+# on the pinned statements.
+paranoid = false
