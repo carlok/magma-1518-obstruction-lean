@@ -4,6 +4,10 @@ defaultTargets = ["Magma1518", "Challenge", "Solution"]
 
 # The proof development: core Lean only, no dependencies.  The bv_decide census files under lean/census are not part of
 # any library (they carry a native-evaluation axiom and are checked separately by check.sh).
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
 [[lean_lib]]
 name = "Magma1518"
 srcDir = "lean"
